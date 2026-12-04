@@ -392,14 +392,14 @@
       const totalKisisel = items.filter(i => i.category === 'kisisel').reduce((acc, curr) => acc + calculateRemainingDebt(curr), 0);
 
       const now = new Date();
-      const currentYear = now.getFullYear();
-      const currentMonth = now.getMonth();
+      const currentYearMonth = now.getFullYear() * 12 + now.getMonth();
 
       const thisMonthDue = items
         .filter(item => {
           if (item.isPaid || !item.dueDate) return false;
           const [y, m] = item.dueDate.split('-').map(Number);
-          return y === currentYear && (m - 1) === currentMonth;
+          const itemYearMonth = y * 12 + (m - 1);
+          return itemYearMonth <= currentYearMonth;
         })
         .reduce((acc, curr) => acc + curr.amount, 0);
 
