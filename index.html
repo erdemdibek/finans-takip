@@ -391,7 +391,17 @@
       const totalFatura = items.filter(i => i.category === 'fatura').reduce((acc, curr) => acc + calculateRemainingDebt(curr), 0);
       const totalKisisel = items.filter(i => i.category === 'kisisel').reduce((acc, curr) => acc + calculateRemainingDebt(curr), 0);
 
-      const thisMonthDue = items.filter(i => !i.isPaid).reduce((acc, curr) => acc + curr.amount, 0);
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const currentMonth = now.getMonth();
+
+      const thisMonthDue = items
+        .filter(item => {
+          if (item.isPaid || !item.dueDate) return false;
+          const [y, m] = item.dueDate.split('-').map(Number);
+          return y === currentYear && (m - 1) === currentMonth;
+        })
+        .reduce((acc, curr) => acc + curr.amount, 0);
 
       const filteredItems = items.filter(i => filterCategory === 'all' ? true : i.category === filterCategory);
 
