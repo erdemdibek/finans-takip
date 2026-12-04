@@ -48,28 +48,15 @@
     "currentInstallment": 3
   },
   {
-    "paidHistory": [
-      {
-        "installmentNo": 1,
-        "amount": 7646.22,
-        "dueDate": "2026-08-24",
-        "paidDate": "2026-09-09"
-      },
-      {
-        "installmentNo": 2,
-        "amount": 7646.22,
-        "dueDate": "2026-09-24",
-        "paidDate": "2026-11-08"
-      }
-    ],
+    "paidHistory": [],
     "id": 1787823341206,
     "title": "QNB",
     "category": "kredi",
-    "amount": 7646.22,
-    "dueDate": "2026-10-24",
+    "amount": 8164,
+    "dueDate": "2026-12-22",
     "isPaid": false,
     "totalInstallments": 36,
-    "currentInstallment": 3
+    "currentInstallment": 1
   },
   {
     "paidHistory": [
