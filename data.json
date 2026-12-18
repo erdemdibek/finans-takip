@@ -101,10 +101,10 @@
     "title": "Akbank",
     "category": "kredi",
     "amount": 6033.79,
-    "dueDate": "2026-12-15",
+    "dueDate": "2027-01-15",
     "isPaid": false,
     "totalInstallments": 24,
-    "currentInstallment": 8
+    "currentInstallment": 9
   },
   {
     "paidHistory": [
